@@ -1,0 +1,1 @@
+This folder stores OpenFloor images and other assets.
