@@ -9,6 +9,60 @@
     </head>
 
     <body>
+        <header>
+            <div>
+                <h1>OpenFloor</h1>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="debates.html">Debates</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </nav>
+        </header>
 
+        <main>
+            <div>
+                <h2>Create a Debate</h2>
+                <p>Have an interesting question or topic? Start a debate and invite others to share their perspectives.</p>
+            </div>
+
+            <div>
+                <h2>Debate Details</h2>
+                <form>
+                    <div>
+                        <label for="topic">Debate Topic</label>
+                        <input type="text" id="topic" name="topic" required>
+                    </div>
+                    
+                    <div>
+                        <label for="category">Debate Category</label>
+                            <select id="category" name="category" required>
+                                <option value="technology">Technology</option>
+                                <option value="education">Education</option>
+                                <option value="society">Society</option>
+                                <option value="politics">Politics</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="general">General</option>
+                            </select>
+                    </div>
+
+                    <div>
+                        <label for="description">Debate Description</label>
+                        <textarea id="description" name="description" required></textarea>
+                    </div>
+
+                    <button type="submit">Create Debate</button>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <div>
+                <p>OpenFloor — Debate. Discuss. Discover.</p>
+                <p>Every opinion deserves a place.</p>
+                <p>&copy; 2026 OpenFloor. All rights reserved.</p>
+            </div>
+        </footer>
     </body>
 </html>
