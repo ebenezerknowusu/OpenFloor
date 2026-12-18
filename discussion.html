@@ -79,12 +79,12 @@
                     <form data-argument-form>
                         <div>
                             <label for="participant">Your Name</label>
-                            <input type="text" id="participant" name="participant">
+                            <input type="text" id="participant" name="participant" required>
                         </div>
                     
                         <div>
                             <label for="position">Your Position</label>
-                            <select id="position" name="position">
+                            <select id="position" name="position" required>
                             <option value="for">For</option>
                             <option value="against">Against</option>
                         </select>
@@ -92,12 +92,12 @@
                     
                     <div>
                         <label for="title">Argument Title</label>
-                        <input type="text" id="title" name="title">
+                        <input type="text" id="title" name="title" required>
                     </div>
                     
                     <div>
                         <label for="argument">Your Argument</label>
-                        <textarea id="argument" name="argument"></textarea>
+                        <textarea id="argument" name="argument" required></textarea>
                     </div>
                     <button type="submit">Submit Argument</button>
                 </form>
