@@ -36,52 +36,60 @@
       
       <div>
         <h2>Browse Categories</h2>
-          <ul>
-            <li>Technology</li>
-            <li>Education</li>
-            <li>Society</li>
-            <li>Politics</li>
-            <li>Entertainment</li>
-            <li>General</li>
-          </ul>
-        </div>
+        <input
+          type="search"
+          placeholder="Search debates..."
+          data-debate-search
+          aria-label="Search debates"
+            >
+          <select data-category-filter aria-label="Filter debates by category">
+            <option value="all">All Categories</option>
+            <option value="technology">Technology</option>
+            <option value="education">Education</option>
+            <option value="society">Society</option>
+            <option value="politics">Politics</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="general">General</option>
+          </select>
+      </div>
       
        <div>
          <h2>Available Debates</h2>
-          <div data-debate-list></div>
+         <div data-debate-list></div>
          
-        <div class="content-card" data-vote-id="technology-smarter">
-          <h3>Is technology making us smarter?</h3>
-          <p>
-            Does technology improve our intelligence, or does our dependence on it weaken our thinking?
-          </p>
-          
-          <button>Agree</button>
-          <button>Disagree</button>
-          <p><a href="discussion.html">Enter Discussion Room</a></p>
-        </div>
-        
-        <div class="content-card" data-vote-id="technology-smarter">
-          <h3>Should university education be free?</h3>
-          <p>
-            Should governments provide free university education to every qualified student?
-          </p>
+         <div class="content-card"
+           data-vote-id="technology-smarter"
+           data-category="technology">
+           <h3>Is technology making us smarter?</h3>
+           <p>Does technology improve our intelligence, or does our dependence on it weaken our thinking? </p>
 
-          <button>Agree</button>
-          <button>Disagree</button>
-          <p><a href="discussion.html">Enter Discussion Room</a></p>
-        </div>
-          
-        <div class="content-card" data-vote-id="technology-smarter">
-          <h3>Is money more important than happiness?</h3>
-          <p>
-            Does financial success lead to a better life, or is happiness more valuable than wealth?
-          </p>
+           <button type="button">Agree</button>
+           <button type="button">Disagree</button>
+           <p data-vote-results>Agree: 0 | Disagree: 0</p>
+           <p><a href="discussion.html">Enter Discussion Room</a></p>
+         </div>
+         
+         <div class="content-card"
+           data-vote-id="university-free"
+           data-category="education">
+           <h3>Should university education be free?</h3>
+           <p>Should governments provide free university education to every qualified student? </p>
+           <button type="button">Agree</button>
+           <button type="button">Disagree</button>
+           <p data-vote-results>Agree: 0 | Disagree: 0</p>
+           <p><a href="discussion.html">Enter Discussion Room</a></p>
+         </div>
+         <div class="content-card"
+           data-vote-id="money-happiness"
+           data-category="general">
+           <h3>Is money more important than happiness?</h3>
+           <p>Does financial success lead to a better life, or is happiness more valuable than wealth? </p>
 
-          <button>Agree</button>
-          <button>Disagree</button>
-          <p><a href="discussion.html">Enter Discussion Room</a></p>
-        </div>
+           <button type="button">Agree</button>
+           <button type="button">Disagree</button>
+           <p data-vote-results>Agree: 0 | Disagree: 0</p>
+           <p><a href="discussion.html">Enter Discussion Room</a></p>
+         </div>
        </div>
      </main>
     
