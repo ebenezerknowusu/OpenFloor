@@ -310,3 +310,10 @@ li {
     margin-bottom: 20px;
     padding: 10px;
 }
+
+
+.brand img {
+    width: 180px;
+    height: auto;
+    display: block;
+}
