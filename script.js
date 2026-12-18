@@ -1,10 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+
     const STORAGE = {
         debates: "openfloorDebates",
         votes: "openfloorVotes",
+        userVotes: "openfloorUserVotes",
         arguments: "openfloorArguments"
     };
+
 
     function getData(key) {
         try {
@@ -42,19 +45,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+    function updateVoteDisplay(card) {
+        const debateId = card.dataset.voteId;
+        const votes = getData(STORAGE.votes);
+        const userVotes = getData(STORAGE.userVotes);
+
+        let debateVote = votes.find(function (vote) {
+            return vote.id === debateId;
+        });
+
+        if (!debateVote) {
+            debateVote = {
+                id: debateId,
+                agree: 0,
+                disagree: 0
+            };
+        }
+
+        const results = card.querySelector("[data-vote-results]");
+
+        if (results) {
+            results.textContent =
+                "Agree: " + debateVote.agree +
+                " | Disagree: " + debateVote.disagree;
+        }
+
+        const previousVote = userVotes.find(function (vote) {
+            return vote.id === debateId;
+        });
+
+        if (previousVote) {
+            card.querySelectorAll("button").forEach(function (button) {
+                button.disabled = true;
+
+                if (button.textContent.trim().toLowerCase() === previousVote.position) {
+                    button.dataset.selected = "true";
+                }
+            });
+        }
+    }
+
+    
+
     const debateForm = document.querySelector("[data-create-debate]");
 
     if (debateForm) {
 
         debateForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
             const formData = new FormData(debateForm);
 
-            const topic = formData.get("topic").trim();
-            const category = formData.get("category");
-            const description = formData.get("description").trim();
+            const topic = String(formData.get("topic") || "").trim();
+            const category = String(formData.get("category") || "");
+            const description = String(formData.get("description") || "").trim();
 
             if (!topic || !category || !description) {
                 notify("Please complete all debate fields.");
@@ -78,8 +122,83 @@ document.addEventListener("DOMContentLoaded", function () {
             debateForm.reset();
 
             notify("Your debate was created successfully!");
-
         });
+
+    }
+
+
+
+    const debateList = document.querySelector("[data-debate-list]");
+
+    if (debateList) {
+
+        function displayDebates() {
+
+            debateList.replaceChildren();
+
+            const debates = getData(STORAGE.debates);
+
+            debates.forEach(function (debate) {
+
+                const card = document.createElement("article");
+
+                card.className = "content-card";
+                card.dataset.createdDebate = debate.id;
+                card.dataset.voteId = debate.id;
+                card.dataset.category = debate.category;
+
+                const heading = document.createElement("h3");
+                heading.textContent = debate.title;
+
+                const description = document.createElement("p");
+                description.textContent = debate.description;
+
+                const category = document.createElement("p");
+                category.textContent = "Category: " + debate.category;
+
+                const voteArea = document.createElement("div");
+                voteArea.className = "vote-area";
+
+                const agreeButton = document.createElement("button");
+                agreeButton.type = "button";
+                agreeButton.textContent = "Agree";
+
+                const disagreeButton = document.createElement("button");
+                disagreeButton.type = "button";
+                disagreeButton.textContent = "Disagree";
+
+                voteArea.append(agreeButton, disagreeButton);
+
+                const results = document.createElement("p");
+                results.dataset.voteResults = "";
+                results.textContent = "Agree: 0 | Disagree: 0";
+
+                const linkParagraph = document.createElement("p");
+                const link = document.createElement("a");
+
+                link.href = "discussion.html";
+                link.textContent = "Enter Discussion Room";
+
+                linkParagraph.appendChild(link);
+
+                card.append(
+                    heading,
+                    description,
+                    category,
+                    voteArea,
+                    results,
+                    linkParagraph
+                );
+
+                debateList.appendChild(card);
+
+                updateVoteDisplay(card);
+
+            });
+
+        }
+
+        displayDebates();
 
     }
 
@@ -87,10 +206,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const searchInput = document.querySelector("[data-debate-search]");
     const categoryFilter = document.querySelector("[data-category-filter]");
-
-    const debateCards = document.querySelectorAll(
-        "[data-vote-id], [data-created-debate]"
-    );
 
     function filterDebates() {
 
@@ -101,6 +216,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedCategory = categoryFilter
             ? categoryFilter.value.toLowerCase()
             : "all";
+
+        const debateCards = document.querySelectorAll(
+            "[data-vote-id], [data-created-debate]"
+        );
 
         debateCards.forEach(function (card) {
 
@@ -130,51 +249,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    const debateList = document.querySelector("[data-debate-list]");
-
-    if (debateList) {
-
-        function displayDebates() {
-
-            debateList.innerHTML = "";
-
-            const debates = getData(STORAGE.debates);
-
-            debates.forEach(function (debate) {
-
-                const card = document.createElement("article");
-
-                card.className = "content-card";
-                card.dataset.createdDebate = debate.id;
-                card.dataset.category = debate.category;
-
-                const heading = document.createElement("h3");
-                heading.textContent = debate.title;
-
-                const description = document.createElement("p");
-                description.textContent = debate.description;
-
-                const category = document.createElement("p");
-                category.textContent = "Category: " + debate.category;
-
-                const link = document.createElement("a");
-                link.href = "discussion.html";
-                link.textContent = "Enter Discussion Room";
-
-                card.append(heading, description, category, link);
-
-                debateList.appendChild(card);
-
-            });
-
-        }
-
-        displayDebates();
-
-    }
-
-
-
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest("[data-vote-id] button");
@@ -182,12 +256,22 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!button) return;
 
         const card = button.closest("[data-vote-id]");
-
         const debateId = card.dataset.voteId;
 
         const position = button.textContent.trim().toLowerCase();
 
         if (position !== "agree" && position !== "disagree") {
+            return;
+        }
+
+        const userVotes = getData(STORAGE.userVotes);
+
+        const previousVote = userVotes.find(function (vote) {
+            return vote.id === debateId;
+        });
+
+        if (previousVote) {
+            notify("You have already voted on this debate.");
             return;
         }
 
@@ -209,24 +293,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        if (button.dataset.selected === "true") {
-            notify("You have already voted in this session.");
-            return;
-        }
-
         debateVote[position]++;
 
+        userVotes.push({
+            id: debateId,
+            position: position
+        });
+
         saveData(STORAGE.votes, votes);
+        saveData(STORAGE.userVotes, userVotes);
 
-        button.dataset.selected = "true";
-
-        const results = card.querySelector("[data-vote-results]");
-
-        if (results) {
-            results.textContent =
-                "Agree: " + debateVote.agree +
-                " | Disagree: " + debateVote.disagree;
-        }
+        updateVoteDisplay(card);
 
         notify("Your vote has been recorded!");
 
@@ -235,47 +312,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     document.querySelectorAll("[data-vote-id]").forEach(function (card) {
-
-        const debateId = card.dataset.voteId;
-
-        const votes = getData(STORAGE.votes);
-
-        const debateVote = votes.find(function (vote) {
-            return vote.id === debateId;
-        });
-
-        if (debateVote) {
-
-            const results = card.querySelector("[data-vote-results]");
-
-            if (results) {
-                results.textContent =
-                    "Agree: " + debateVote.agree +
-                    " | Disagree: " + debateVote.disagree;
-            }
-
-        }
-
+        updateVoteDisplay(card);
     });
 
 
-
+    
     const argumentForm = document.querySelector("[data-argument-form]");
-
     const argumentList = document.querySelector("[data-argument-list]");
 
     if (argumentForm && argumentList) {
 
         function displayArguments() {
 
-            argumentList.innerHTML = "";
+            argumentList.replaceChildren();
 
             const argumentsList = getData(STORAGE.arguments);
 
             argumentsList.forEach(function (argument) {
 
                 const card = document.createElement("article");
-
                 card.className = "content-card";
 
                 const heading = document.createElement("h3");
@@ -306,12 +361,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const formData = new FormData(argumentForm);
 
-            const participant = formData.get("participant").trim();
-            const position = formData.get("position");
-            const title = formData.get("title").trim();
-            const argumentText = formData.get("argument").trim();
+            const participant = String(formData.get("participant") || "").trim();
+            const position = String(formData.get("position") || "");
+            const title = String(formData.get("title") || "").trim();
+            const argumentText = String(formData.get("argument") || "").trim();
 
-            if (!participant || !title || !argumentText) {
+            if (!participant || !position || !title || !argumentText) {
                 notify("Please complete all argument fields.");
                 return;
             }
@@ -346,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const votes = getData(STORAGE.votes);
 
-        leaderboard.innerHTML = "";
+        leaderboard.replaceChildren();
 
         const heading = document.createElement("h3");
         heading.textContent = "Debate Voting Statistics";
