@@ -80,3 +80,34 @@ p {
 }
 
 
+button {
+    background-color: var(--gold-color);
+    color: var(--background-color);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+button:hover {
+    background-color: #B8962E;
+}
+
+
+footer {
+    background-color: var(--surface-color);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+
+footer p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+
