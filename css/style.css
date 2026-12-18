@@ -225,6 +225,88 @@ li {
     h3 {
         font-size: 19px;
     }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .steps-section {
+        padding: 20px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .hero-button {
+        padding: 12px 20px;
+    }
 }
 
 
+.hero {
+    background-color: var(--surface-color);
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #333333;
+    margin-bottom: 40px;
+}
+
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+
+.hero p {
+    max-width: 700px;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--gold-color);
+    color: #111111;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+
+.hero-button:hover {
+    background-color: #B8962E;
+    color: #111111;
+}
+
+
+.steps-section {
+    background-color: var(--surface-color);
+    padding: 30px;
+    margin-top: 35px;
+    border-radius: 10px;
+    border: 1px solid #333333;
+}
+
+
+.steps-section h2 {
+    margin-bottom: 25px;
+}
+
+
+.steps-section li {
+    margin-bottom: 20px;
+    padding: 10px;
+}
