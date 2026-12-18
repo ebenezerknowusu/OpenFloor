@@ -130,4 +130,5 @@ footer p {
     margin-bottom: 25px;
     border-radius: 8px;
     border: 1px solid #333333;
+    list-style: none;
 }
